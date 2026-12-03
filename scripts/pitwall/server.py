@@ -53,7 +53,7 @@ class NoCacheStaticFiles(StaticFiles):
 
 
 def _render_index(labels: str) -> str:
-    html = (STATIC_DIR / "index.html").read_text()
+    html = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
     for key, value in STEP_LABELS[labels].items():
         html = html.replace(f"{{{{{key}_TITLE}}}}", value).replace(f"{{{{{key}}}}}", value.upper())
     return html

@@ -150,10 +150,11 @@ function renderAgent(s) {
     locked.classList.remove("hidden"); live.classList.add("hidden"); return;
   }
   locked.classList.add("hidden"); live.classList.remove("hidden");
-  const d = s.decisions[s.decisions.length - 1];
+  const activeLap = Math.max(0, ...(s.standings || []).map(x => Number(x.lap) || 0));
+  const d = [...s.decisions].reverse().find(x => Number(x.lap) <= activeLap);
   const banner = document.getElementById("agent-banner");
-  banner.textContent = d.suggestion || "--";
-  banner.className = "agent-banner " + sugClass(d.suggestion);
+  banner.textContent = d ? (d.suggestion || "--") : ("SYNCING - LAP " + activeLap);
+  banner.className = "agent-banner " + (d ? sugClass(d.suggestion) : "stay-out");
   const feed = document.getElementById("agent-feed");
   feed.innerHTML = "";
   for (const x of [...s.decisions].reverse()) {
